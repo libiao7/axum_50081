@@ -16,13 +16,12 @@ async fn main() {
                             .bytes()
                             .await
                             .unwrap();
-                        let bites_clone = bites.clone();
                         std::io::copy(
                             &mut bites.as_ref(),
                             &mut std::fs::File::create_new(&cover_path).unwrap(),
                         )
                         .unwrap();
-                        bites_clone
+                        bites
                     }
                     Err(_) => reqwest::get(poster_url)
                         .await
